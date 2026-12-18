@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transformation Escape</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HOME ================= -->
+    <section id="home" class="page active">
+        <div class="home-container">
+
+            <div class="logo-icon">🏰</div>
+
+            <h1>TRANSFORMATION<br><span>ESCAPE</span></h1>
+
+            <p class="subtitle">
+                Escape the Geometry Room!
+            </p>
+
+            <p class="description">
+                Pecahkan teka-teki transformasi geometri,
+                buka setiap ruangan, dan temukan jalan keluar!
+            </p>
+
+            <button class="main-btn" onclick="startGame()">
+                🎮 MULAI PETUALANGAN
+            </button>
+
+            <div class="topics">
+                <div>↔️ Translasi</div>
+                <div>🪞 Refleksi</div>
+                <div>🔄 Rotasi</div>
+                <div>🔍 Dilatasi</div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= MAP ================= -->
+    <section id="map" class="page">
+
+        <header class="game-header">
+
+            <div class="game-title">
+                🏰 Transformation Escape
+            </div>
+
+            <div class="stats">
+                <span>⭐ <b id="score">0</b></span>
+                <span>❤️ <b id="lives">3</b></span>
+                <span>🔑 <b id="keys">0</b>/4</span>
+            </div>
+
+        </header>
+
+        <div class="map-container">
+
+            <h2>THE TRANSFORMATION CASTLE</h2>
+
+            <p>
+                Selesaikan setiap ruangan untuk mendapatkan kunci.
+            </p>
+
+            <div class="rooms">
+
+                <div class="room unlocked" id="room1" onclick="openRoom(1)">
+                    <div class="room-icon">↔️</div>
+                    <h3>ROOM 1</h3>
+                    <p>TRANSLASI</p>
+                    <span>🔓</span>
+                </div>
+
+                <div class="room locked" id="room2" onclick="openRoom(2)">
+                    <div class="room-icon">🪞</div>
+                    <h3>ROOM 2</h3>
+                    <p>REFLEKSI</p>
+                    <span>🔒</span>
+                </div>
+
+                <div class="room locked" id="room3" onclick="openRoom(3)">
+                    <div class="room-icon">🔄</div>
+                    <h3>ROOM 3</h3>
+                    <p>ROTASI</p>
+                    <span>🔒</span>
+                </div>
+
+                <div class="room locked" id="room4" onclick="openRoom(4)">
+                    <div class="room-icon">🔍</div>
+                    <h3>ROOM 4</h3>
+                    <p>DILATASI</p>
+                    <span>🔒</span>
+                </div>
+
+            </div>
+
+            <div class="progress-box">
+
+                <div class="progress-info">
+                    <span>Progress</span>
+                    <span id="progressText">0 / 4 Rooms</span>
+                </div>
+
+                <div class="progress">
+                    <div id="progressBar"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= GAME ================= -->
+    <section id="game" class="page">
+
+        <header class="game-header">
+
+            <button class="back-btn" onclick="backToMap()">
+                ← MAP
+            </button>
+
+            <div class="game-title" id="roomTitle">
+                ROOM 1
+            </div>
+
+            <div class="stats">
+                <span>⭐ <b id="gameScore">0</b></span>
+                <span>❤️ <b id="gameLives">3</b></span>
+                <span>⏱️ <b id="timer">60</b></span>
+            </div>
+
+        </header>
+
+
+        <div class="game-container">
+
+            <!-- LEFT -->
+            <div class="lesson-panel">
+
+                <div class="room-label" id="roomLabel">
+                    ROOM 1 • TRANSLASI
+                </div>
+
+                <h2 id="questionTitle">
+                    Mission
+                </h2>
+
+                <div class="question-box">
+
+                    <p id="question">
+                        Loading...
+                    </p>
+
+                </div>
+
+                <div id="formulaBox" class="formula-box">
+                </div>
+
+                <div id="answerArea">
+                </div>
+
+                <button class="submit-btn" onclick="checkAnswer()">
+                    🔓 CHECK ANSWER
+                </button>
+
+                <div id="feedback" class="feedback">
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT -->
+            <div class="visual-panel">
+
+                <div class="coordinate-title">
+                    📐 Coordinate Plane
+                </div>
+
+                <canvas id="canvas" width="520" height="520">
+                </canvas>
+
+                <div class="legend">
+                    <span>
+                        <i class="original"></i>
+                        Bangun Awal
+                    </span>
+
+                    <span>
+                        <i class="result"></i>
+                        Bayangan
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WIN ================= -->
+    <section id="win" class="page">
+
+        <div class="win-container">
+
+            <div class="trophy">🏆</div>
+
+            <h1>CONGRATULATIONS!</h1>
+
+            <h2>You Escaped!</h2>
+
+            <p>
+                Kamu berhasil menyelesaikan
+                semua Transformation Rooms!
+            </p>
+
+            <div class="final-score">
+
+                <div>
+                    <span>⭐</span>
+                    <b id="finalScore">0</b>
+                    <small>Final Score</small>
+                </div>
+
+                <div>
+                    <span>🔑</span>
+                    <b id="finalKeys">4/4</b>
+                    <small>Keys</small>
+                </div>
+
+            </div>
+
+            <div id="finalMessage">
+                Amazing! 🎉
+            </div>
+
+            <button class="main-btn" onclick="restartGame()">
+                🔄 MAIN LAGI
+            </button>
+
+            <button class="secondary-btn" onclick="showPage('home')">
+                🏠 KEMBALI KE HOME
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
